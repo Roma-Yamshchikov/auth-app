@@ -7,7 +7,9 @@ export const ChangePasswordForm = () => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
 
-  const [showPassword, setShowPassword] = useState(false);
+  const [showOldPassword, setShowOldPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmation, setShowConfirmation] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSaved, setIsSaved] = useState(false);
 
@@ -42,7 +44,7 @@ export const ChangePasswordForm = () => {
           <div className="control is-expanded">
             <input
               className="input"
-              type={showPassword ? 'text' : 'password'}
+              type={showOldPassword ? 'text' : 'password'}
               placeholder="Password"
               id="oldPassword"
               autoComplete="current-password"
@@ -55,10 +57,10 @@ export const ChangePasswordForm = () => {
             <button
               type="button"
               className="button"
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
-              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showOldPassword ? 'Hide password' : 'Show password'}
+              onClick={() => setShowOldPassword(!showOldPassword)}
             >
-              {showPassword ? '🌝' : '🌚'}
+              {showOldPassword ? '🌝' : '🌚'}
             </button>
           </div>
         </div>
@@ -75,7 +77,7 @@ export const ChangePasswordForm = () => {
           <div className="control is-expanded">
             <input
               className="input"
-              type={showPassword ? 'text' : 'password'}
+              type={showNewPassword ? 'text' : 'password'}
               placeholder="Password"
               id="newPassword"
               autoComplete="new-password"
@@ -88,10 +90,10 @@ export const ChangePasswordForm = () => {
             <button
               type="button"
               className="button"
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
-              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showNewPassword ? 'Hide password' : 'Show password'}
+              onClick={() => setShowNewPassword(!showNewPassword)}
             >
-              {showPassword ? '🌝' : '🌚'}
+              {showNewPassword ? '🌝' : '🌚'}
             </button>
           </div>
         </div>
@@ -113,7 +115,7 @@ export const ChangePasswordForm = () => {
           <div className="control is-expanded">
             <input
               className="input"
-              type={showPassword ? 'text' : 'password'}
+              type={showConfirmation ? 'text' : 'password'}
               placeholder="Password"
               id="confirmation"
               autoComplete="new-password"
@@ -126,10 +128,10 @@ export const ChangePasswordForm = () => {
             <button
               type="button"
               className="button"
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
-              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showConfirmation ? 'Hide password' : 'Show password'}
+              onClick={() => setShowConfirmation(!showConfirmation)}
             >
-              {showPassword ? '🌝' : '🌚'}
+              {showConfirmation ? '🌝' : '🌚'}
             </button>
           </div>
         </div>
