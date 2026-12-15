@@ -6,6 +6,14 @@ import bcrypt from 'bcrypt';
 import { tokenService } from '../services/token.service.js';
 import { validation } from '../utils/validation.js';
 
+const isProduction = process.env.NODE_ENV === 'production';
+
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: isProduction ? 'none' : 'lax',
+  secure: isProduction,
+};
+
 const register = async (req, res) => {
   const { name, email, password } = req.body;
 
@@ -91,7 +99,7 @@ const generateTokens = async (res, user) => {
 
   res.cookie('refreshToken', refreshToken, {
     maxAge: 30 * 24 * 60 * 60 * 1000,
-    httpOnly: true,
+    ...cookieOptions,
   });
 
   res.send({
@@ -111,7 +119,7 @@ const logout = async (req, res) => {
 
   await tokenService.remove(userData.id);
 
-  res.clearCookie('refreshToken');
+  res.clearCookie('refreshToken', cookieOptions);
   res.sendStatus(204);
 };
 
