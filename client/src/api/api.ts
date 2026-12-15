@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const SERVER_HOST = 'http://localhost:3005';
+const SERVER_HOST = import.meta.env.VITE_API_UR;
 
 export const api = axios.create({
   baseURL: SERVER_HOST,
