@@ -2,17 +2,17 @@ import React, { useState } from 'react';
 import { AuthCard } from '../../components/AuthCard';
 import { authApi } from '../../api/authApi';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 export const RegisterPage = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-
   const [isRegistered, setIsRegistered] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-
   const [showPassword, setShowPassword] = useState(false);
+  const { user, isChecking } = useAuth();
 
   const isPasswordLong = password.length >= 6;
 
@@ -31,6 +31,22 @@ export const RegisterPage = () => {
       }
     }
   };
+
+  if (isChecking) {
+    return (
+      <AuthCard title="Loading... 🛰️">
+        <div className="has-text-centered">
+          <span
+            className="button is-loading is-ghost is-large"
+            aria-label="Loading"
+          />
+        </div>
+      </AuthCard>
+    );
+  }
+  if (user) {
+    return <Navigate to={'/profile'} replace />;
+  }
 
   if (isRegistered) {
     return (
