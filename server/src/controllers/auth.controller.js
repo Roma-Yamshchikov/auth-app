@@ -72,6 +72,10 @@ const login = async (req, res) => {
 const refresh = async (req, res) => {
   const { refreshToken } = req.cookies;
 
+  if (!refreshToken) {
+    throw ApiError.unauthorized();
+  }
+
   const userData = await jwtService.verifyRefresh(refreshToken);
 
   const token = await tokenService.getByToken(refreshToken);
