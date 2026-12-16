@@ -31,7 +31,7 @@ async function register(name, email, password) {
     });
   }
 
-  const user  = await User.create({
+  const user = await User.create({
     name,
     email,
     password,
@@ -39,10 +39,10 @@ async function register(name, email, password) {
   });
 
   try {
-      await emailService.sendActivationEmail(email, activationToken);
-    }catch(error) {
-      await user.destroy();
-      throw(error)
+    await emailService.sendActivationEmail(email, activationToken);
+  } catch (error) {
+    await user.destroy();
+    throw error;
   }
 }
 
