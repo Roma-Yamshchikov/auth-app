@@ -31,14 +31,19 @@ async function register(name, email, password) {
     });
   }
 
-  await User.create({
+  const user  = await User.create({
     name,
     email,
     password,
     activationToken,
   });
 
-  await emailService.sendActivationEmail(email, activationToken);
+  try {
+      await emailService.sendActivationEmail(email, activationToken);
+    }catch(error) {
+      await user.destroy();
+      throw(error)
+  }
 }
 
 async function createTokenResetSendMail(email) {
