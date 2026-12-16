@@ -9,7 +9,32 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+async function sendViaBrevo({ email, subject, html }) {
+  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      accept: 'application/json',
+      'api-key': process.env.BREVO_API_KEY,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      sender: { name: 'Auth App', email: process.env.SMTP_USER },
+      to: [{ email }],
+      subject,
+      htmlContent: html,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Brevo error ${response.status}: ${await response.text()}`);
+  }
+}
+
 function send({ email, subject, html }) {
+  if (process.env.BREVO_API_KEY) {
+    return sendViaBrevo({ email, subject, html });
+  }
+
   return transporter.sendMail({
     to: email,
     subject,
