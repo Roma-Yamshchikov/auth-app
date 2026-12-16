@@ -1,14 +1,14 @@
 export class ApiError extends Error {
-  constructor({ massage, status, errors = {} }) {
-    super(massage);
+  constructor({ message, status, errors = {} }) {
+    super(message);
 
     this.status = status;
     this.errors = errors;
   }
 
-  static badRequest(massage, errors) {
+  static badRequest(message, errors) {
     return new ApiError({
-      massage,
+      message,
       errors,
       status: 400,
     });
@@ -16,7 +16,7 @@ export class ApiError extends Error {
 
   static unauthorized(errors) {
     return new ApiError({
-      massage: 'unauthorized user',
+      message: 'unauthorized user',
       errors,
       status: 401,
     });
@@ -24,7 +24,7 @@ export class ApiError extends Error {
 
   static notFound(errors) {
     return new ApiError({
-      massage: 'not found',
+      message: 'not found',
       errors,
       status: 404,
     });
