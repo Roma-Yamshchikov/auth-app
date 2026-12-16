@@ -72,6 +72,11 @@ Welcome to Auth App, a full-stack authentication app built with Node.js, Express
 
 **Solution:** on the server, middleware checks the access token before any profile change. On the client, guest-only pages redirect logged-in users to the profile, and the profile redirects guests to the login page.
 
+### Sending emails after deployment
+**Problem:** after I deployed the server to Render, emails stopped working. Render's free plan blocks outgoing SMTP ports (25, 465, 587) to fight spam, so Nodemailer could not reach Gmail.
+
+**Solution:** I added a second way to send emails: a `POST` request to the Brevo API over HTTPS, which Render does not block. The choice depends on one environment variable: if `BREVO_API_KEY` is set (as on Render), emails go through Brevo; if not, they go through Gmail SMTP. This way the live demo works, and local development stays the same.
+
 ## Technologies Used
 
 ### Backend
@@ -93,6 +98,7 @@ Welcome to Auth App, a full-stack authentication app built with Node.js, Express
 ### Tools
 - **ESLint, Prettier**: code quality and formatting
 - **Git & GitHub**: version control
+- **Render + Neon**: hosting for the server and client, cloud PostgreSQL database
 
 ## How to run locally
 
