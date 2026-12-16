@@ -4,14 +4,6 @@ import { emailService } from '../services/email.service.js';
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcrypt';
 
-function getAllActivated() {
-  return User.findAll({
-    where: {
-      activationToken: null,
-    },
-  });
-}
-
 function normalize({ id, name, email }) {
   return { id, name, email };
 }
@@ -158,7 +150,6 @@ async function confirmEmail(resetEmailToken) {
 }
 
 export const userService = {
-  getAllActivated,
   normalize,
   findByEmail,
   register,

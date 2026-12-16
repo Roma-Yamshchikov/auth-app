@@ -2,12 +2,6 @@ import { ApiError } from '../exeptions/api.error.js';
 import { userService } from '../services/user.service.js';
 import { validation } from '../utils/validation.js';
 
-const getAllActivated = async (req, res) => {
-  const users = await userService.getAllActivated();
-
-  res.send(users.map(userService.normalize));
-};
-
 const changeName = async (req, res) => {
   const { id } = req.user;
   const { name } = req.body;
@@ -79,7 +73,6 @@ const changeEmail = async (req, res) => {
 };
 
 export const userController = {
-  getAllActivated,
   changeName,
   changePassword,
   changeEmail,

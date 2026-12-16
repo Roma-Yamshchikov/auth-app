@@ -5,8 +5,6 @@ import { catchError } from '../utils/catchError.js';
 
 export const userRoute = express.Router();
 
-userRoute.get('/', authMiddlewares, catchError(userController.getAllActivated));
-
 userRoute.patch(
   '/change-name',
   authMiddlewares,
