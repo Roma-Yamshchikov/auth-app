@@ -9,6 +9,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
+🔗 **Live demo:** https://auth-app-dzdy.onrender.com
+> ⏳ The server runs on Render's free plan and sleeps after 15 min of inactivity, so the first request may take ~30–60 seconds.
+
 ## Introduction
 
 Welcome to Auth App, a full-stack authentication app built with Node.js, Express, PostgreSQL and React. Users can sign up and activate their account by email, log in and log out, reset a forgotten password, and manage their profile: change their name, password and email. Passwords are hashed with bcrypt, and sessions use JWT access and refresh tokens.
