@@ -79,7 +79,7 @@ Welcome to Auth App, a full-stack authentication app built with Node.js, Express
 - **PostgreSQL + Sequelize**: database and ORM
 - **bcrypt**: password hashing
 - **jsonwebtoken**: access and refresh tokens
-- **Nodemailer**: activation, password reset and email change letters
+- **Nodemailer + Brevo API**: activation, password reset and email change letters. Locally emails go through Gmail SMTP (Nodemailer); if `BREVO_API_KEY` is set, they go through the Brevo API instead (used in the live demo, because Render's free plan blocks SMTP).
 - **cookie-parser, cors, dotenv**: cookies, cross-origin requests and environment variables
 
 ### Frontend
