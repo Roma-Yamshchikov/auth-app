@@ -42,7 +42,7 @@ async function createTokenResetSendMail(email) {
   const existUser = await findByEmail(email);
 
   if (!existUser) {
-    throw ApiError.notFound({ email: 'No such user' });
+    return;
   }
 
   const resetToken = uuidv4();

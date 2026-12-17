@@ -136,7 +136,9 @@ const forgotPassword = async (req, res) => {
   }
 
   await userService.createTokenResetSendMail(email);
-  res.send({ message: 'Email sent' });
+  res.send({
+    message: "If an account with this email exists, we'll send a reset link.",
+  });
 };
 
 const resetPassword = async (req, res) => {

@@ -51,8 +51,22 @@ export const ForgotPasswordPage = () => {
     return (
       <AuthCard
         title="Check your email 📬"
-        subtitle={`Reset link sent to ${email}`}
+        subtitle={`If an account with ${email} exists, we've sent a reset link to it.`}
       >
+        <p className="has-text-centered mb-4">
+          Didn't get it? Check your spam folder and make sure the email above is
+          correct.
+        </p>
+
+        <div className="has-text-centered">
+          <button
+            type="button"
+            className="button is-ghost"
+            onClick={() => setIsSent(false)}
+          >
+            Try another email
+          </button>
+        </div>
         <p className="has-text-centered">
           <Link to="/login">← Back to login</Link>
         </p>
