@@ -63,6 +63,7 @@ async function resetTokenCreateNewPassword(resetToken, password) {
   user.resetToken = null;
   user.password = password;
   await user.save();
+  await tokenService.remove(user.id);
 }
 
 async function changeName(id, name) {
@@ -97,7 +98,6 @@ async function changePassword(id, oldPassword, newPassword) {
 
   user.password = hashePass;
   await user.save();
-  
   await tokenService.remove(user.id);
 }
 
