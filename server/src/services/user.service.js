@@ -3,6 +3,7 @@ import { User } from '../models/user.js';
 import { emailService } from '../services/email.service.js';
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcrypt';
+import { tokenService } from './token.service.js';
 
 function normalize({ id, name, email }) {
   return { id, name, email };
@@ -96,6 +97,8 @@ async function changePassword(id, oldPassword, newPassword) {
 
   user.password = hashePass;
   await user.save();
+  
+  await tokenService.remove(user.id);
 }
 
 async function changeEmail(id, password, newEmail) {

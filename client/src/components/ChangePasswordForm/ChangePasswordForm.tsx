@@ -1,30 +1,32 @@
 import React, { useState } from 'react';
 import { userAuth } from '../../api/userApi';
 import axios from 'axios';
+import { authApi } from '../../api/authApi';
+import { accessTokenService } from '../../api/accessToken';
+import { useAuth } from '../../context/AuthContext';
 
 export const ChangePasswordForm = () => {
+  const { setUser } = useAuth();
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
-
   const [showOldPassword, setShowOldPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSaved, setIsSaved] = useState(false);
-
   const isPasswordLong = newPassword.length >= 6;
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrors({});
-    setIsSaved(false);
     try {
       await userAuth.changePassword(oldPassword, newPassword, confirmation);
-      setIsSaved(true);
       setOldPassword('');
       setNewPassword('');
       setConfirmation('');
+      await authApi.logOut();
+      accessTokenService.remove();
+      setUser(null);
     } catch (error) {
       if (axios.isAxiosError(error) && error.response) {
         setErrors(error.response.data.errors ?? {});
@@ -141,7 +143,6 @@ export const ChangePasswordForm = () => {
       </div>
 
       {errors.form && <p className="help is-danger mb-3">{errors.form}</p>}
-      {isSaved && <p className="help is-success mb-3">Password changed ✅</p>}
       <button className="button is-link is-fullwidth" type="submit">
         Save
       </button>
